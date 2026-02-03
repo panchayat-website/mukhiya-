@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Admin Login</h1></header>
+
+<section>
+    <form id="adminLogin">
+        <input type="text" id="user" placeholder="Username" required>
+        <input type="password" id="pass" placeholder="Password" required>
+        <button>Login</button>
+    </form>
+</section>
+
+<script>
+adminLogin.addEventListener("submit", e=>{
+    e.preventDefault();
+    if(user.value==="admin" && pass.value==="admin123"){
+        localStorage.setItem("adminLoggedIn","true");
+        window.location.href="admin.html";
+    } else alert("Wrong credentials");
+});
+</script>
+</body>
+</html>

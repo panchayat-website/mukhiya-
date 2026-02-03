@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>User Login</h1></header>
+
+<section>
+    <form id="loginForm">
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" required>
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    localStorage.setItem("loggedInUser", phone.value);
+    window.location.href = "index.html";
+});
+</script>
+</body>
+</html>

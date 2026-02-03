@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpeedNet Cyber Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SpeedNet Cyber Cafe</h1>
+    <button onclick="logout()" style="float:right;">Logout</button>
+</header>
+
+<nav>
+    <a href="#services">Services</a>
+    <a href="#booking">Book Seat</a>
+    <a href="#rules">Rules</a>
+</nav>
+
+<section id="availability">
+    <h2>Available Computers</h2>
+    <p id="seatCount"></p>
+</section>
+
+<section id="services">
+    <h2>Services</h2>
+    <ul>
+        <li>Internet Browsing</li>
+        <li>Online Form Filling</li>
+        <li>Printing & Scanning</li>
+    </ul>
+</section>
+
+<section id="booking">
+    <h2>Book a Computer</h2>
+    <form id="bookingForm">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Time Slot:</label>
+        <select id="slot" required>
+            <option>9 AM – 10 AM</option>
+            <option>10 AM – 11 AM</option>
+            <option>11 AM – 12 PM</option>
+        </select>
+
+        <button type="submit">Book Now</button>
+    </form>
+    <p id="successMsg"></p>
+</section>
+
+<section id="rules">
+    <h2>Rules</h2>
+    <ul class="rules">
+        <li>ID proof required</li>
+        <li>No illegal activities</li>
+        <li>No watching or downloading movies</li>
+        <li>No adult websites</li>
+    </ul>
+</section>
+
+<script>
+const TOTAL_SEATS = 10;
+let user = localStorage.getItem("loggedInUser");
+if(!user){ window.location.href = "login.html"; }
+
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+
+function updateSeatCount(){
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    let available = TOTAL_SEATS - bookings.length;
+    seatCount.innerText = available > 0 ? available + " Available" : "Full";
+}
+updateSeatCount();
+
+bookingForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    if(bookings.length >= TOTAL_SEATS) return alert("No seats available");
+
+    bookings.push({name: name.value, phone: user, slot: slot.value});
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+    successMsg.innerText = "Booking Successful!";
+    bookingForm.reset();
+    updateSeatCount();
+});
+</script>
+
+</body>
+</html>
